@@ -65,7 +65,7 @@
         
     <p class="lede">Configuration is environment-first. Secrets never live in the database, templates or git.</p>
     <h2 id="core-variables">Core variables<a class="anchor" href="#core-variables" aria-label="Link to Core variables">#</a></h2>
-    <table><thead><tr><th>Name</th><th>Default</th><th>Purpose</th></tr></thead><tbody>
+    <div class="table-wrap"><table><thead><tr><th>Name</th><th>Default</th><th>Purpose</th></tr></thead><tbody>
       <tr><td><code>DJANGO_SECRET_KEY</code></td><td>dev key</td><td>Signing and sessions; set a long random value in production.</td></tr>
       <tr><td><code>DJANGO_DEBUG</code></td><td><code>1</code></td><td>Set to <code>0</code> in production.</td></tr>
       <tr><td><code>DJANGO_ALLOWED_HOSTS</code></td><td>localhost</td><td>Comma-separated hostnames.</td></tr>
@@ -86,7 +86,7 @@
       <tr><td><code>AWS_STORAGE_BUCKET_NAME</code></td><td>empty</td><td>S3 bucket for media; the Storage tab overrides it.</td></tr>
       <tr><td><code>AWS_S3_CUSTOM_DOMAIN</code></td><td>empty</td><td>CloudFront or custom CDN domain for media URLs.</td></tr>
       <tr><td><code>AWS_S3_REGION_NAME</code></td><td><code>us-east-1</code></td><td>S3 region.</td></tr>
-    </tbody></table>
+    </tbody></table></div>
     <p>See <code>.env.example</code> for the complete list, including LicenseHub and analytics.</p>
     <h2 id="payments">Payments<a class="anchor" href="#payments" aria-label="Link to Payments">#</a></h2>
     <p>Staff configure Stripe, PayPal and Flutterwave v4 in <strong>Space → Settings → Payments</strong>. Secrets are write-only: the form shows whether a value is stored but never renders it. Stripe and PayPal top-ups create a hosted checkout session and settle the invoice on the provider return URL; the credit is written once with a <code>CreditTransaction</code>. Flutterwave v4 credentials are stored for API integrations; top-ups fall back to an invoice until a card orchestration adapter is enabled.</p>

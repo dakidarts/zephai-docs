@@ -77,7 +77,7 @@
     <h2 id="lifecycle">Lifecycle<a class="anchor" href="#lifecycle" aria-label="Link to Lifecycle">#</a></h2>
     <ol><li><code>initialize</code> → protocol 2025-06-18, server info, capabilities.</li><li><code>notifications/initialized</code>.</li><li><code>tools/list</code>, <code>resources/list</code>, <code>prompts/list</code>.</li><li><code>tools/call</code> or <code>resources/read</code>.</li></ol>
     <h2 id="tools">Tools<a class="anchor" href="#tools" aria-label="Link to Tools">#</a></h2>
-    <table><thead><tr><th>Tool</th><th>Purpose</th></tr></thead><tbody>
+    <div class="table-wrap"><table><thead><tr><th>Tool</th><th>Purpose</th></tr></thead><tbody>
       <tr><td><code>list_models</code></td><td>Search live listings by category, vendor or text.</td></tr>
       <tr><td><code>get_model</code></td><td>Pricing tiers, benchmarks and endpoint health.</td></tr>
       <tr><td><code>chat_completion</code></td><td>Metered chat through the gateway. Requires workspace credits.</td></tr>
@@ -85,7 +85,7 @@
       <tr><td><code>search_docs</code></td><td>Documentation search with links.</td></tr>
       <tr><td><code>list_vendors</code></td><td>Verified vendors and storefronts.</td></tr>
       <tr><td><code>get_status</code></td><td>Component health and incidents.</td></tr>
-    </tbody></table>
+    </tbody></table></div>
     <h2 id="security">Security<a class="anchor" href="#security" aria-label="Link to Security">#</a></h2>
     <p>MCP uses the same Bearer keys, spend caps, rate limits and request logging as the REST API. Each tool call is written to <code>MCPToolCall</code>. Use a dedicated key with a low cap for MCP clients; config files store the header in plain text.</p>
     <h2 id="staff-console">Staff console<a class="anchor" href="#staff-console" aria-label="Link to Staff console">#</a></h2>

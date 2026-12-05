@@ -76,14 +76,14 @@
     <h2 id="create-and-switch">Create and switch<a class="anchor" href="#create-and-switch" aria-label="Link to Create and switch">#</a></h2>
     <p>Registered users get a personal workspace. <strong>Dashboard → Workspaces → New workspace</strong> creates a team. The sidebar switcher and account menu post to <code>/dashboard/workspace/&lt;uuid&gt;/switch/</code>, which validates membership before writing the session.</p>
     <h2 id="roles">Roles<a class="anchor" href="#roles" aria-label="Link to Roles">#</a></h2>
-    <table><thead><tr><th>Role</th><th>Can do</th></tr></thead><tbody>
+    <div class="table-wrap"><table><thead><tr><th>Role</th><th>Can do</th></tr></thead><tbody>
       <tr><td>Owner</td><td>Everything, including workspace deletion and billing identity.</td></tr>
       <tr><td>Admin</td><td>Invite/remove members, keys, subscriptions, settings except owner transfer.</td></tr>
       <tr><td>Developer</td><td>Keys, subscriptions, playground, logs, alerts.</td></tr>
       <tr><td>Analyst</td><td>Usage, logs, exports, alerts read.</td></tr>
       <tr><td>Viewer</td><td>Read-only console.</td></tr>
       <tr><td>Vendor roles</td><td>Scoped to the vendor workspace: owner, admin, editor, analyst.</td></tr>
-    </tbody></table>
+    </tbody></table></div>
     <h2 id="vendor-workspaces">Vendor workspaces<a class="anchor" href="#vendor-workspaces" aria-label="Link to Vendor workspaces">#</a></h2>
     <p><code>/org/onboarding/</code> creates a pending <code>Vendor</code>, a vendor workspace and an owner membership. Staff verify the vendor before listings can go live. The vendor workspace is linked one-to-one to the vendor organisation.</p>
     <h2 id="default-workspace">Default workspace<a class="anchor" href="#default-workspace" aria-label="Link to Default workspace">#</a></h2>

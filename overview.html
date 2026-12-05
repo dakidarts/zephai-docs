@@ -76,11 +76,11 @@
     <li><strong>Seed</strong> — 41 vendors, 128 live listings, plans, workspaces, usage, invoices, payouts, docs, blog, banners and emails.</li></ul>
     <h2 id="demo-accounts">Demo accounts<a class="anchor" href="#demo-accounts" aria-label="Link to Demo accounts">#</a></h2>
     <p>After <code>python manage.py seed_zephai</code>:</p>
-    <table><thead><tr><th>Role</th><th>Email</th><th>Password</th><th>Entry</th></tr></thead><tbody>
+    <div class="table-wrap"><table><thead><tr><th>Role</th><th>Email</th><th>Password</th><th>Entry</th></tr></thead><tbody>
       <tr><td>Owner / staff</td><td><code>owner@zephai.dev</code></td><td><code>zephai-demo</code></td><td><code>/dashboard/</code> · <code>/space/</code></td></tr>
       <tr><td>Vendor</td><td><code>vendor@zephai.dev</code></td><td><code>zephai-demo</code></td><td><code>/org/</code></td></tr>
       <tr><td>Subscriber</td><td><code>member@zephai.dev</code></td><td><code>zephai-demo</code></td><td><code>/dashboard/</code></td></tr>
-    </tbody></table>
+    </tbody></table></div>
     <p class="note">Change <code>DEMO_ACCOUNT_PASSWORD</code> before seeding anything that will be public.</p>
     <h2 id="quick-start">Quick start<a class="anchor" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
     <pre><code>python3.11 -m venv .venv

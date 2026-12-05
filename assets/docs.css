@@ -83,6 +83,7 @@ code,pre,kbd{font-family:var(--mono)}
 .side-meta{display:flex;justify-content:space-between;font-size:10.5px;color:#668474;padding:8px 8px 0;border-top:1px solid #1d3226}
 .docs-main{min-width:0;padding:34px 42px 0}
 .docs-grid{display:grid;grid-template-columns:minmax(0,860px) 218px;gap:52px;max-width:1160px;margin:0 auto;align-items:start}
+.docs-grid--wide{grid-template-columns:minmax(0,1fr);max-width:1160px}
 .docs-article{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:42px 48px;box-shadow:var(--shadow-sm);min-width:0}
 .breadcrumb{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--muted);margin-bottom:18px}
 .breadcrumb a{color:var(--muted)}
@@ -104,7 +105,8 @@ code,pre,kbd{font-family:var(--mono)}
 .copy-code{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:5px;border:1px solid #294434;background:#0d1b14;color:#a8c6b5;border-radius:6px;padding:4px 7px;font-size:10.5px;opacity:0;transition:opacity .15s}
 pre:hover .copy-code,.copy-code:focus{opacity:1}
 .copy-code svg{width:12px;height:12px}
-.docs-article table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13px;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:table}
+.table-wrap{max-width:100%;overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px}
+.docs-article .table-wrap table{width:100%;border-collapse:collapse;margin:0;font-size:13px;border:0;border-radius:0;overflow:visible;display:table}
 th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--surface-2);color:var(--ink);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:750}
 tr:last-child td{border-bottom:0}
@@ -244,8 +246,8 @@ tr:last-child td{border-bottom:0}
 @media(max-width:1000px){
   .topnav{display:none}
   .docs-shell{grid-template-columns:1fr}
-  .docs-side{position:fixed;left:0;top:0;bottom:0;height:100vh;width:min(320px,86vw);z-index:110;transform:translateX(-103%);transition:transform .22s ease}
-  body.nav-open .docs-side{transform:translateX(0)}
+  .docs-side{position:fixed;left:0;top:0;bottom:0;height:100vh;width:min(320px,86vw);z-index:110;transform:translateX(-103%);transition:transform .22s ease,visibility .22s;visibility:hidden}
+  body.nav-open .docs-side{transform:translateX(0);visibility:visible}
   .side-close,.mobile-nav-toggle{display:inline-flex;align-items:center;justify-content:center}
   .nav-scrim{display:none;position:fixed;inset:0;z-index:105;background:rgba(3,12,7,.5)}
   body.nav-open .nav-scrim{display:block}
