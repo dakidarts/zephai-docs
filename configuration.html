@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration — ZephAI documentation</title>
+<meta name="description" content="Environment variables, email, PostgreSQL, static files and security.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://zephai.dakidarts.com/configuration.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZephAI">
+<meta property="og:title" content="Configuration">
+<meta property="og:description" content="Environment variables, email, PostgreSQL, static files and security.">
+<meta property="og:url" content="https://zephai.dakidarts.com/configuration.html">
+<meta property="og:image" content="https://zephai.dakidarts.com/assets/screens/dashboard.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Configuration">
+<meta name="twitter:description" content="Environment variables, email, PostgreSQL, static files and security.">
+<meta name="twitter:image" content="https://zephai.dakidarts.com/assets/screens/dashboard.png">
+<meta name="theme-color" content="#51bf85">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('zephai-docs-theme');if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body class="docs-page">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="mobile-nav-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsNav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+    <a class="brand" href="index.html" aria-label="ZephAI documentation home">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <span class="brand-copy"><strong>ZephAI</strong><small>Product documentation</small></span>
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="overview.html" class="is-active">Documentation</a>
+      <a href="screenshots.html">Screenshots</a>
+      <a href="deployment.html">Deploy</a>
+      <a class="topnav-demo" href="https://demo-zephai.dakidarts.com" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-7 7M11 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"></path></svg></a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search documentation" title="Search documentation (⌘K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg></button>
+      <a class="btn btn-primary btn-sm buy-link" href="https://www.codester.com/dakidarts" target="_blank" rel="noopener">Buy template</a>
+    </div>
+  </div>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side" id="docsNav" aria-label="Documentation navigation">
+  <div class="side-head"><span>Manual</span><button class="side-close" type="button" data-nav-close aria-label="Close documentation menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
+  <button class="side-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span>Search the manual</span><kbd>⌘K</kbd></button>
+  <nav class="side-nav"><div class="side-group"><p class="side-label">Start here</p><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html" class="is-active" aria-current="page">Configuration</a><a href="branding.html">Rebranding</a></div><div class="side-group"><p class="side-label">Platform</p><a href="architecture.html">Architecture</a><a href="workspaces.html">Workspaces &amp; roles</a><a href="gateway.html">Gateway</a><a href="mcp.html">MCP server</a></div><div class="side-group"><p class="side-label">Product</p><a href="content-studio.html">Content Studio</a><a href="banner-studio.html">Banner studio</a><a href="email-studio.html">Email studio</a><a href="vendors.html">Vendor console</a></div><div class="side-group"><p class="side-label">Operate</p><a href="licensing.html">Licensing</a><a href="deployment.html">Deployment</a><a href="i18n.html">Internationalisation</a><a href="testing.html">Testing &amp; QA</a><a href="distribution.html">Distribution</a></div></nav>
+  <div class="side-card">
+    <span class="side-card-kicker">Live product</span>
+    <strong>See the marketplace in motion.</strong>
+    <p>Open the read-only demo with seeded vendors, models, billing and telemetry.</p>
+    <a href="https://demo-zephai.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+  </div>
+  <div class="side-meta"><span>v1.0.0</span><span>dakidarts edition</span></div>
+</aside>
+  <div class="nav-scrim" data-nav-close></div>
+  <main class="docs-main" id="main">
+    <div class="docs-grid">
+      <article class="docs-article" id="content">
+        <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><a href="configuration.html">Start here</a></div>
+        <h1>Configuration</h1>
+        
+    <p class="lede">Configuration is environment-first. Secrets never live in the database, templates or git.</p>
+    <h2 id="core-variables">Core variables<a class="anchor" href="#core-variables" aria-label="Link to Core variables">#</a></h2>
+    <table><thead><tr><th>Name</th><th>Default</th><th>Purpose</th></tr></thead><tbody>
+      <tr><td><code>DJANGO_SECRET_KEY</code></td><td>dev key</td><td>Signing and sessions; set a long random value in production.</td></tr>
+      <tr><td><code>DJANGO_DEBUG</code></td><td><code>1</code></td><td>Set to <code>0</code> in production.</td></tr>
+      <tr><td><code>DJANGO_ALLOWED_HOSTS</code></td><td>localhost</td><td>Comma-separated hostnames.</td></tr>
+      <tr><td><code>SITE_URL</code></td><td><code>http://localhost:8020</code></td><td>Canonical URL used in email and sitemaps.</td></tr>
+      <tr><td><code>POSTGRES_DB</code></td><td>empty</td><td>When set, PostgreSQL replaces SQLite.</td></tr>
+      <tr><td><code>API_BASE_URL</code></td><td><code>https://api.zephai.dev/v1</code></td><td>Public gateway base shown in docs and copies.</td></tr>
+      <tr><td><code>ZEPHAI_ENV</code></td><td>development</td><td><code>demo</code> enables read-only middleware.</td></tr>
+      <tr><td><code>ZEPHAI_EDITION</code></td><td>dakidarts</td><td>Set by distribution builds; do not edit casually.</td></tr>
+      <tr><td><code>LICENSE_ENFORCEMENT</code></td><td>0 in debug</td><td>Dakid Arts production sets <code>1</code>.</td></tr>
+      <tr><td><code>DEMO_ACCOUNT_PASSWORD</code></td><td>zephai-demo</td><td>Password for seeded demo accounts.</td></tr>
+      <tr><td><code>STRIPE_SECRET_KEY</code></td><td>empty</td><td>Stripe hosted checkout fallback when Settings has no stored key.</td></tr>
+      <tr><td><code>PAYPAL_CLIENT_ID</code></td><td>empty</td><td>PayPal REST client ID fallback.</td></tr>
+      <tr><td><code>PAYPAL_CLIENT_SECRET</code></td><td>empty</td><td>PayPal REST secret fallback.</td></tr>
+      <tr><td><code>GOOGLE_OAUTH_CLIENT_ID</code></td><td>empty</td><td>Google sign-in client ID fallback.</td></tr>
+      <tr><td><code>GITHUB_OAUTH_CLIENT_ID</code></td><td>empty</td><td>GitHub sign-in client ID fallback.</td></tr>
+      <tr><td><code>LINKEDIN_OAUTH_CLIENT_ID</code></td><td>empty</td><td>LinkedIn sign-in client ID fallback.</td></tr>
+      <tr><td><code>APPLE_OAUTH_CLIENT_ID</code></td><td>empty</td><td>Apple Services ID fallback; also needs team ID, key ID and .p8 key.</td></tr>
+      <tr><td><code>AWS_STORAGE_BUCKET_NAME</code></td><td>empty</td><td>S3 bucket for media; the Storage tab overrides it.</td></tr>
+      <tr><td><code>AWS_S3_CUSTOM_DOMAIN</code></td><td>empty</td><td>CloudFront or custom CDN domain for media URLs.</td></tr>
+      <tr><td><code>AWS_S3_REGION_NAME</code></td><td><code>us-east-1</code></td><td>S3 region.</td></tr>
+    </tbody></table>
+    <p>See <code>.env.example</code> for the complete list, including LicenseHub and analytics.</p>
+    <h2 id="payments">Payments<a class="anchor" href="#payments" aria-label="Link to Payments">#</a></h2>
+    <p>Staff configure Stripe, PayPal and Flutterwave v4 in <strong>Space → Settings → Payments</strong>. Secrets are write-only: the form shows whether a value is stored but never renders it. Stripe and PayPal top-ups create a hosted checkout session and settle the invoice on the provider return URL; the credit is written once with a <code>CreditTransaction</code>. Flutterwave v4 credentials are stored for API integrations; top-ups fall back to an invoice until a card orchestration adapter is enabled.</p>
+    <h2 id="media-storage">Media storage<a class="anchor" href="#media-storage" aria-label="Link to Media storage">#</a></h2>
+    <p>Staff configure S3 and CloudFront in <strong>Space → Settings → Storage</strong>. Uploads are written to the bucket when storage is enabled and complete; otherwise the media library falls back to local disk. A per-asset CDN override is available in the media drawer. Secrets are write-only. The Storage tab also supports path-style S3-compatible endpoints, object ACLs, cache headers and a key prefix.</p>
+    <h2 id="payouts-and-subscriptions">Payouts and subscriptions<a class="anchor" href="#payouts-and-subscriptions" aria-label="Link to Payouts and subscriptions">#</a></h2>
+    <p>Staff manage vendor payouts at <strong>Space → Payouts</strong>: policy, account verification, approvals, remittance CSV and status workflow. Payouts are intentionally separate from <strong>Orders &amp; billing</strong>. Vendors request payouts from <strong>Org → Earnings</strong> after account verification, subject to the plan fee, minimum, available balance and one-pending-request rule.</p>
+    <p>Subscription tiers at <strong>Space → Settings → Plans</strong> define seats, API keys, RPM, context, support SLA, AI Studio generations, log retention, webhook limits, payout fee, Stripe price ID and the public benefits list. Seat, key, AI quota and retention limits are enforced by the application.</p>
+    <h2 id="ai-studio">AI Studio<a class="anchor" href="#ai-studio" aria-label="Link to AI Studio">#</a></h2>
+    <p>AI Studio is configured in <strong>Space → Settings → AI Studio</strong>. Staff use <code>/space/assistant/</code>, vendors use <code>/org/assistant/</code> within their plan quota, and support agents can draft a reply from a ticket. Generation is metered through the gateway and every draft requires human approval before use.</p>
+    <h2 id="locales">Locales<a class="anchor" href="#locales" aria-label="Link to Locales">#</a></h2>
+    <p>Locale management lives at <strong>Space → Locales</strong>. Staff activate or pause languages, set the default and RTL flag, review translations, export/import JSON packs and open the paginated content workbench. The language switcher and default locale follow the active rows.</p>
+    <h2 id="model-comparison-and-docs">Model comparison and docs<a class="anchor" href="#model-comparison-and-docs" aria-label="Link to Model comparison and docs">#</a></h2>
+    <p><code>/compare/</code> compares up to three live catalog models using pricing, context, modalities, capabilities, benchmarks, uptime, provider coverage and 60-day request telemetry. <code>/compare/platforms/</code> is the gateway-vs-alternatives page. Docs are database-driven: the home page includes a searchable library, and long-form guides such as <code>/docs/mcp-server/</code> render a sidebar, on-page table of contents, copyable code blocks and feedback.</p>
+    <h2 id="email-and-campaigns">Email and campaigns<a class="anchor" href="#email-and-campaigns" aria-label="Link to Email and campaigns">#</a></h2>
+    <p>The Email studio renders table-based HTML from editable sections. Templates carry an event key used by transactional sends (welcome, verification, password reset, invoice, API key, invitation, support reply and more). Notification templates are edited in the same studio. Campaigns add contacts, lists, segments and lifecycle automations; sends use the selected contact list, then subscribed contacts, then legacy newsletter subscribers.</p>
+    <h2 id="social-sign-in">Social sign-in<a class="anchor" href="#social-sign-in" aria-label="Link to Social sign-in">#</a></h2>
+    <p>Google, GitHub, LinkedIn and Apple sign-in activate only when the provider has complete credentials. Save them in <strong>Space → Settings → Sign-in</strong>; environment variables are the fallback for automated deployments. Only ready providers render a button on the public login and registration pages. Register these callback URLs with the provider, replacing the host with your deployment domain:</p>
+    <pre><code>https://your-domain.example/auth/google/callback/
+https://your-domain.example/auth/github/callback/
+https://your-domain.example/auth/linkedin/callback/
+https://your-domain.example/auth/apple/callback/</code></pre>
+    <p>Apple uses the Services ID as the client ID plus the Team ID, Key ID and downloaded <code>.p8</code> private key; its callback is a POST, state-checked like the other providers. The flow validates session state, exchanges the code server-side with a timeout and requires a provider-verified email. An existing verified email links to the local account; a new email creates an account with an unusable local password and a personal workspace. Every success and failure writes a <code>LoginEvent</code>, and successes are audit-logged.</p>
+    <h2 id="email">Email<a class="anchor" href="#email" aria-label="Link to Email">#</a></h2>
+    <p>Development uses the console backend. Production should set SMTP or a transactional provider and <code>DEFAULT_FROM_EMAIL</code>. The Email studio renders table-based HTML with inline styles.</p>
+    <h2 id="security-defaults">Security defaults<a class="anchor" href="#security-defaults" aria-label="Link to Security defaults">#</a></h2>
+    <ul><li>Session and CSRF cookies are HTTP-only; secure flags activate outside debug.</li><li>HSTS, SSL redirect and secure cookies are forced in <code>config/settings_production.py</code>.</li><li>API keys are hashed with SHA-256.</li><li>Provider credentials and LicenseHub tokens are write-only.</li></ul>
+    
+        <div class="pager"><a href="installation.html"><span>Previous</span>← Installation</a><a href="branding.html" style="margin-left:auto;text-align:right"><span>Next</span>Rebranding →</a></div>
+      </article>
+      <aside class="toc" aria-label="On this page">
+  <p class="toc-label">On this page</p>
+  <ul><li class="toc-h2"><a href="#core-variables">Core variables</a></li><li class="toc-h2"><a href="#payments">Payments</a></li><li class="toc-h2"><a href="#media-storage">Media storage</a></li><li class="toc-h2"><a href="#payouts-and-subscriptions">Payouts and subscriptions</a></li><li class="toc-h2"><a href="#ai-studio">AI Studio</a></li><li class="toc-h2"><a href="#locales">Locales</a></li><li class="toc-h2"><a href="#model-comparison-and-docs">Model comparison and docs</a></li><li class="toc-h2"><a href="#email-and-campaigns">Email and campaigns</a></li><li class="toc-h2"><a href="#social-sign-in">Social sign-in</a></li><li class="toc-h2"><a href="#email">Email</a></li><li class="toc-h2"><a href="#security-defaults">Security defaults</a></li></ul>
+  <div class="toc-card"><span>Need a hand?</span><a href="https://demo-zephai.dakidarts.com/contact/" target="_blank" rel="noopener">Contact support <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-7 7M11 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"></path></svg></a></div>
+</aside>
+    </div>
+    <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><span class="brand-mark">Z</span><span class="brand-copy"><strong>ZephAI</strong><small>Product documentation</small></span></a>
+      <p>The hybrid AI marketplace template for teams that need the product, not a prototype.</p>
+    </div>
+    <nav class="footer-col" aria-label="Documentation"><span>Manual</span><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="branding.html">Rebranding</a><a href="architecture.html">Architecture</a><a href="workspaces.html">Workspaces &amp; roles</a></nav>
+    <div class="footer-col"><span>Product</span><a href="https://demo-zephai.dakidarts.com" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-7 7M11 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"></path></svg></a><a href="https://www.codester.com/dakidarts" target="_blank" rel="noopener">Buy template</a><a href="https://zephai.dakidarts.com/sitemap.xml">Sitemap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="testing.html">Testing &amp; QA</a><a href="distribution.html">Distribution</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 ZephAI. Generated documentation · v1.0.0 · dakidarts edition.</span><span>Built for Django 5.2 · <a href="https://demo-zephai.dakidarts.com" target="_blank" rel="noopener">demo-zephai.dakidarts.com</a></span></div>
+</footer>
+  </main>
+</div>
+<div class="search-modal" id="docsSearch" hidden>
+  <div class="search-scrim" data-search-close></div>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="docsSearchTitle">
+    <div class="search-head">
+      <span id="docsSearchTitle">Search documentation</span>
+      <button class="icon-btn" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </div>
+    <label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="docsSearchInput" type="search" placeholder="Search setup, gateway, billing, deployment…" autocomplete="off"><kbd>Esc</kbd></label>
+    <div class="search-results" id="docsSearchResults"><p class="search-hint">Type a topic, feature or error message.</p></div>
+  </div>
+</div>
+<div class="lightbox" id="shotLightbox" hidden><button type="button" data-lightbox-close aria-label="Close image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button><img alt=""></div>
+<script src="assets/docs.js" defer></script>
+</body>
+</html>

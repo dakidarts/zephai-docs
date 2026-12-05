@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Studio — ZephAI documentation</title>
+<meta name="description" content="Sections, drafts, publishing, revisions and built-in page copy.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://zephai.dakidarts.com/content-studio.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZephAI">
+<meta property="og:title" content="Content Studio">
+<meta property="og:description" content="Sections, drafts, publishing, revisions and built-in page copy.">
+<meta property="og:url" content="https://zephai.dakidarts.com/content-studio.html">
+<meta property="og:image" content="https://zephai.dakidarts.com/assets/screens/dashboard.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Content Studio">
+<meta name="twitter:description" content="Sections, drafts, publishing, revisions and built-in page copy.">
+<meta name="twitter:image" content="https://zephai.dakidarts.com/assets/screens/dashboard.png">
+<meta name="theme-color" content="#51bf85">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('zephai-docs-theme');if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body class="docs-page">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="mobile-nav-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsNav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+    <a class="brand" href="index.html" aria-label="ZephAI documentation home">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <span class="brand-copy"><strong>ZephAI</strong><small>Product documentation</small></span>
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="overview.html" class="is-active">Documentation</a>
+      <a href="screenshots.html">Screenshots</a>
+      <a href="deployment.html">Deploy</a>
+      <a class="topnav-demo" href="https://demo-zephai.dakidarts.com" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-7 7M11 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"></path></svg></a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search documentation" title="Search documentation (⌘K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg></button>
+      <a class="btn btn-primary btn-sm buy-link" href="https://www.codester.com/dakidarts" target="_blank" rel="noopener">Buy template</a>
+    </div>
+  </div>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side" id="docsNav" aria-label="Documentation navigation">
+  <div class="side-head"><span>Manual</span><button class="side-close" type="button" data-nav-close aria-label="Close documentation menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
+  <button class="side-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span>Search the manual</span><kbd>⌘K</kbd></button>
+  <nav class="side-nav"><div class="side-group"><p class="side-label">Start here</p><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="branding.html">Rebranding</a></div><div class="side-group"><p class="side-label">Platform</p><a href="architecture.html">Architecture</a><a href="workspaces.html">Workspaces &amp; roles</a><a href="gateway.html">Gateway</a><a href="mcp.html">MCP server</a></div><div class="side-group"><p class="side-label">Product</p><a href="content-studio.html" class="is-active" aria-current="page">Content Studio</a><a href="banner-studio.html">Banner studio</a><a href="email-studio.html">Email studio</a><a href="vendors.html">Vendor console</a></div><div class="side-group"><p class="side-label">Operate</p><a href="licensing.html">Licensing</a><a href="deployment.html">Deployment</a><a href="i18n.html">Internationalisation</a><a href="testing.html">Testing &amp; QA</a><a href="distribution.html">Distribution</a></div></nav>
+  <div class="side-card">
+    <span class="side-card-kicker">Live product</span>
+    <strong>See the marketplace in motion.</strong>
+    <p>Open the read-only demo with seeded vendors, models, billing and telemetry.</p>
+    <a href="https://demo-zephai.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+  </div>
+  <div class="side-meta"><span>v1.0.0</span><span>dakidarts edition</span></div>
+</aside>
+  <div class="nav-scrim" data-nav-close></div>
+  <main class="docs-main" id="main">
+    <div class="docs-grid">
+      <article class="docs-article" id="content">
+        <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><a href="content-studio.html">Product</a></div>
+        <h1>Content Studio</h1>
+        
+    <p class="lede">The Content Studio edits pages as real sections, previews them with the public renderer and publishes revisions.</p>
+    <h2 id="pages">Pages<a class="anchor" href="#pages" aria-label="Link to Pages">#</a></h2>
+    <p><strong>Space → Studio</strong> lists built-in and custom pages. Every static public template is registered by <code>manage.py sync_public_pages</code>. The built-in template stays live until you publish sections for that page; then the same public route renders the CMS layout. Custom pages render at <code>/pages/&lt;slug&gt;/</code>.</p>
+    <p>The section library ships 33 reusable blocks, including pricing plans, pricing comparison, live job openings, community events, status boards and metric grids.</p>
+    <p><code>manage.py sync_page_copy</code> imports the current public-page text and image sources into <strong>Studio → Copy overrides</strong>. Dynamic model, blog post, user-profile and vendor store/profile templates remain data-driven through their catalog, content, user and vendor managers.</p>
+    <h2 id="editing">Editing<a class="anchor" href="#editing" aria-label="Link to Editing">#</a></h2>
+    <ul><li>Add, duplicate, delete and reorder sections.</li><li>Edit copy, URLs, HTML and repeatable item lists in the inspector.</li><li>Click a section in the preview to select it.</li><li>Save writes a draft; publish copies the draft to live and records a revision.</li><li>SEO title, meta description, slug, page title, noindex and custom CSS are part of the page record.</li></ul>
+    <h2 id="copy-overrides">Copy overrides<a class="anchor" href="#copy-overrides" aria-label="Link to Copy overrides">#</a></h2>
+    <p>Stock templates read <code>{% page_copy "home" "hero_title" %}</code>. Edit these slots from <strong>Studio → Copy overrides</strong> to update built-in pages without a deploy.</p>
+    <h2 id="sections">Sections<a class="anchor" href="#sections" aria-label="Link to Sections">#</a></h2>
+    <p>Hero, page hero, rich text, feature grid, three-up, stat band, CTA, FAQ, image + text, code, legal and custom HTML. Add a section type in <code>apps/cms/section_library.py</code> and a matching template in <code>templates/cms/sections/</code>.</p>
+    
+        <div class="pager"><a href="mcp.html"><span>Previous</span>← MCP server</a><a href="banner-studio.html" style="margin-left:auto;text-align:right"><span>Next</span>Banner studio →</a></div>
+      </article>
+      <aside class="toc" aria-label="On this page">
+  <p class="toc-label">On this page</p>
+  <ul><li class="toc-h2"><a href="#pages">Pages</a></li><li class="toc-h2"><a href="#editing">Editing</a></li><li class="toc-h2"><a href="#copy-overrides">Copy overrides</a></li><li class="toc-h2"><a href="#sections">Sections</a></li></ul>
+  <div class="toc-card"><span>Need a hand?</span><a href="https://demo-zephai.dakidarts.com/contact/" target="_blank" rel="noopener">Contact support <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-7 7M11 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"></path></svg></a></div>
+</aside>
+    </div>
+    <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><span class="brand-mark">Z</span><span class="brand-copy"><strong>ZephAI</strong><small>Product documentation</small></span></a>
+      <p>The hybrid AI marketplace template for teams that need the product, not a prototype.</p>
+    </div>
+    <nav class="footer-col" aria-label="Documentation"><span>Manual</span><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="branding.html">Rebranding</a><a href="architecture.html">Architecture</a><a href="workspaces.html">Workspaces &amp; roles</a></nav>
+    <div class="footer-col"><span>Product</span><a href="https://demo-zephai.dakidarts.com" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-7 7M11 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"></path></svg></a><a href="https://www.codester.com/dakidarts" target="_blank" rel="noopener">Buy template</a><a href="https://zephai.dakidarts.com/sitemap.xml">Sitemap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="testing.html">Testing &amp; QA</a><a href="distribution.html">Distribution</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 ZephAI. Generated documentation · v1.0.0 · dakidarts edition.</span><span>Built for Django 5.2 · <a href="https://demo-zephai.dakidarts.com" target="_blank" rel="noopener">demo-zephai.dakidarts.com</a></span></div>
+</footer>
+  </main>
+</div>
+<div class="search-modal" id="docsSearch" hidden>
+  <div class="search-scrim" data-search-close></div>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="docsSearchTitle">
+    <div class="search-head">
+      <span id="docsSearchTitle">Search documentation</span>
+      <button class="icon-btn" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </div>
+    <label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="docsSearchInput" type="search" placeholder="Search setup, gateway, billing, deployment…" autocomplete="off"><kbd>Esc</kbd></label>
+    <div class="search-results" id="docsSearchResults"><p class="search-hint">Type a topic, feature or error message.</p></div>
+  </div>
+</div>
+<div class="lightbox" id="shotLightbox" hidden><button type="button" data-lightbox-close aria-label="Close image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button><img alt=""></div>
+<script src="assets/docs.js" defer></script>
+</body>
+</html>

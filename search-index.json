@@ -1,0 +1,240 @@
+[
+  {
+    "title": "Overview",
+    "group": "Start here",
+    "description": "What ZephAI is, what ships in the archive and how to get help.",
+    "headings": [
+      "What ships",
+      "Demo accounts",
+      "Quick start"
+    ],
+    "text": "ZephAI is a complete Django 5.2 marketplace: staff-listed and vendor-supplied AI models behind one OpenAI-compatible gateway, with subscriber, vendor and staff consoles, a Content Studio, Banner studio, Email studio, MCP server and LicenseHub integration. Python 3.11 – 3.14 Django 5.2 Dakid Arts edition LicenseHub included Codester edition No runtime license lock Demo edition Read-only public preview What ships Public site — home, catalog, model detail, pricing, vendors, docs, blog, changelog, status, careers, FAQ, community, press, roadmap, legal and auth. Subscriber console — workspaces, keys, subscriptions, usage, logs, alerts, billing, team, support and playground. Vendor console — onboarding, listings, endpoints, pricing tiers, analytics, payouts, reviews and settings. Staff console — moderation, vendors, users, orders, reports, telemetry, health, audit, support and settings. Studios — page editor, banner studio, email studio and media library. Gateway API — /v1/models , chat completions, embeddings, streaming and usage. MCP — Streamable HTTP server at /mcp/ with tools, resources and prompts. Seed — 41 vendors, 128 live listings, plans, workspaces, usage, invoices, payouts, docs, blog, banners and emails. Demo accounts After python manage.py seed_zephai : Role Email Password Entry Owner / staff owner@zephai.dev zephai-demo /dashboard/ · /space/ Vendor vendor@zephai.dev zephai-demo /org/ Subscriber member@zephai.dev zephai-demo /dashboard/ Change DEMO_ACCOUNT_PASSWORD before seeding anything that will be public. Quick start python3.11 -m venv .venv source .venv/bin/activate pip install -r requirements.txt cp .env.example .env python manage.py migrate python manage.py seed_zephai python manage.py runserver 0.0.0.0:8000 Open http://localhost:8000/ . The demo owner can rebrand everything from Space → Settings .",
+    "url": "overview.html"
+  },
+  {
+    "title": "Installation",
+    "group": "Start here",
+    "description": "Python 3.11–3.14, virtualenv, database, migrations and the demo seed.",
+    "headings": [
+      "Requirements",
+      "Install",
+      "Demo data",
+      "First-run setup",
+      "Static files"
+    ],
+    "text": "ZephAI supports Python 3.11 through 3.14. The repository ships a `.venv` for local work; buyers should create their own environment on the target interpreter. Requirements Python 3.11, 3.12, 3.13 or 3.14 SQLite for development, PostgreSQL 14+ for production Gunicorn and Nginx (or a platform that provides equivalent) Optional: S3/CloudFront for static and public media Optional: Stripe keys for live top-ups Install python3.11 -m venv .venv source .venv/bin/activate pip install -r requirements.txt cp .env.example .env # edit .env: secret key, allowed hosts, site URL, email python manage.py migrate python manage.py createsuperuser python manage.py runserver Demo data python manage.py seed_zephai Seed is idempotent for named demo rows. Use --catalogue-only on a production catalogue install to skip demo people and transactions. Never run the demo seed on a live database. First-run setup Sign in as the superuser, open Space → Settings → Brand , update the identity and logo, then Theme for type and color. Re-run seed_zephai only on demo installs. Static files python manage.py collectstatic --noinput Development uses WhiteNoise. Production Nginx can serve staticfiles/ directly.",
+    "url": "installation.html"
+  },
+  {
+    "title": "Configuration",
+    "group": "Start here",
+    "description": "Environment variables, email, PostgreSQL, static files and security.",
+    "headings": [
+      "Core variables",
+      "Payments",
+      "Media storage",
+      "Payouts and subscriptions",
+      "AI Studio",
+      "Locales",
+      "Model comparison and docs",
+      "Email and campaigns",
+      "Social sign-in",
+      "Email",
+      "Security defaults"
+    ],
+    "text": "Configuration is environment-first. Secrets never live in the database, templates or git. Core variables Name Default Purpose DJANGO_SECRET_KEY dev key Signing and sessions; set a long random value in production. DJANGO_DEBUG 1 Set to 0 in production. DJANGO_ALLOWED_HOSTS localhost Comma-separated hostnames. SITE_URL http://localhost:8020 Canonical URL used in email and sitemaps. POSTGRES_DB empty When set, PostgreSQL replaces SQLite. API_BASE_URL https://api.zephai.dev/v1 Public gateway base shown in docs and copies. ZEPHAI_ENV development demo enables read-only middleware. ZEPHAI_EDITION dakidarts Set by distribution builds; do not edit casually. LICENSE_ENFORCEMENT 0 in debug Dakid Arts production sets 1 . DEMO_ACCOUNT_PASSWORD zephai-demo Password for seeded demo accounts. STRIPE_SECRET_KEY empty Stripe hosted checkout fallback when Settings has no stored key. PAYPAL_CLIENT_ID empty PayPal REST client ID fallback. PAYPAL_CLIENT_SECRET empty PayPal REST secret fallback. GOOGLE_OAUTH_CLIENT_ID empty Google sign-in client ID fallback. GITHUB_OAUTH_CLIENT_ID empty GitHub sign-in client ID fallback. LINKEDIN_OAUTH_CLIENT_ID empty LinkedIn sign-in client ID fallback. APPLE_OAUTH_CLIENT_ID empty Apple Services ID fallback; also needs team ID, key ID and .p8 key. AWS_STORAGE_BUCKET_NAME empty S3 bucket for media; the Storage tab overrides it. AWS_S3_CUSTOM_DOMAIN empty CloudFront or custom CDN domain for media URLs. AWS_S3_REGION_NAME us-east-1 S3 region. See .env.example for the complete list, including LicenseHub and analytics. Payments Staff configure Stripe, PayPal and Flutterwave v4 in Space → Settings → Payments . Secrets are write-only: the form shows whether a value is stored but never renders it. Stripe and PayPal top-ups create a hosted checkout session and settle the invoice on the provider return URL; the credit is written once with a CreditTransaction . Flutterwave v4 credentials are stored for API integrations; top-ups fall back to an invoice until a card orchestration adapter is enabled. Media storage Staff configure S3 and CloudFront in Space → Settings → Storage . Uploads are written to the bucket when storage is enabled and complete; otherwise the media library falls back to local disk. A per-asset CDN override is available in the media drawer. Secrets are write-only. The Storage tab also supports path-style S3-compatible endpoints, object ACLs, cache headers and a key prefix. Payouts and subscriptions Staff manage vendor payouts at Space → Payouts : policy, account verification, approvals, remittance CSV and status workflow. Payouts are intentionally separate from Orders & billing . Vendors request payouts from Org → Earnings after account verification, subject to the plan fee, minimum, available balance and one-pending-request rule. Subscription tiers at Space → Settings → Plans define seats, API keys, RPM, context, support SLA, AI Studio generations, log retention, webhook limits, payout fee, Stripe price ID and the public benefits list. Seat, key, AI quota and retention limits are enforced by the application. AI Studio AI Studio is configured in Space → Settings → AI Studio . Staff use /space/assistant/ , vendors use /org/assistant/ within their plan quota, and support agents can draft a reply from a ticket. Generation is metered through the gateway and every draft requires human approval before use. Locales Locale management lives at Space → Locales . Staff activate or pause languages, set the default and RTL flag, review translations, export/import JSON packs and open the paginated content workbench. The language switcher and default locale follow the active rows. Model comparison and docs /compare/ compares up to three live catalog models using pricing, context, modalities, capabilities, benchmarks, uptime, provider coverage and 60-day request telemetry. /compare/platforms/ is the gateway-vs-alternatives page. Docs are database-driven: the home page includes a searchable library, and long-form guides such ",
+    "url": "configuration.html"
+  },
+  {
+    "title": "Rebranding",
+    "group": "Start here",
+    "description": "Change the name, logo, fonts, colors, copy and SEO without touching code.",
+    "headings": [
+      "Space → Settings → Brand",
+      "Space → Settings → Theme",
+      "Copy that is not a brand token",
+      "Tokens"
+    ],
+    "text": "The buyer can rebrand the product without editing code. Everything visible is driven by two singleton tables and the copy overrides. Space → Settings → Brand Brand name, short name, legal name, tagline and description Domain, staff vendor name and founded year Contact email, support, sales, security, phone, address and hours Logo for light surfaces, dark surfaces, color mark, favicon and Open Graph image Social profiles and SEO defaults Feature flags: signups, newsletter, chat, vendor signups, maintenance Space → Settings → Theme Colors are injected as CSS custom properties after the stock stylesheet: brand, brand strong/soft, accent, info, purple, warn, danger. Typography supports the bundled Inter, Space Grotesk and JetBrains Mono families or native fallbacks. Radius and base type size are configurable. Custom CSS is appended last. Copy that is not a brand token Stock pages read PageCopy overrides through the page_copy template tag. Manage them in Space → Studio → Copy overrides . Content models (models, docs, blog, banners) are edited in their own studios or the Space data manager. Tokens Editable strings support {brand} , {short_name} , {legal_name} , {tagline} , {description} , {city} , {country} , {address} , {email} , {support_email} , {phone} , {domain} , {staff_vendor} and {founded_year} . If you add a hardcoded brand string to a template, you have introduced a bug. Use the settings or a token.",
+    "url": "branding.html"
+  },
+  {
+    "title": "Architecture",
+    "group": "Platform",
+    "description": "Apps, data model, services, workspaces and the gateway request path.",
+    "headings": [
+      "Request flow",
+      "Apps",
+      "Workspace scoping",
+      "Gateway path"
+    ],
+    "text": "The repository is intentionally app-oriented. Each bounded context owns its models, views, forms and services. Request flow Browser → Nginx → Gunicorn → Django ├─ security / sessions / locale / csrf / auth ├─ ActiveWorkspaceMiddleware ├─ maintenance / license / demo guard └─ view → service → ORM → template/JSON Apps core SiteSettings, ThemeSettings, AuditLog, health, status, contact, newsletter, template tags, middleware. accounts Custom user, workspaces, memberships, invitations, auth, 2FA, sessions, profile. catalog Vendors, models, tiers, endpoints, reviews, benchmarks, vendor console. gateway Keys, subscriptions, metering, request logs, alerts, webhooks, playground, API, sandbox routing. billing Plans, credits, invoices, payment methods, payouts. notifications / support In-app notifications, preferences, tickets and replies. cms Pages, sections, banners, email templates, media, studios. content Docs, blog, FAQ, changelog, roadmap, jobs, press, integrations, events. marketing Segments, campaigns, leads and email events. dashboard Staff console and settings workbench. mcp MCP server, outbound connections and tool-call audit. licensing LicenseHub client (Dakid Arts edition only). Workspace scoping Every console request resolves an active workspace from the session, validating membership each time. Session switching is a POST. API keys, subscriptions, usage, logs and alerts are foreign-keyed to a workspace; staff pages use platform-wide queries. Gateway path API key → workspace → model → endpoint ↓ rate/spend/key checks → upstream or sandbox ↓ RequestLog + UsageDaily + CreditTransaction + workspace debit Exactly one ledger row is written per metered request. The MCP chat_completion tool calls the same service.",
+    "url": "architecture.html"
+  },
+  {
+    "title": "Workspaces & roles",
+    "group": "Platform",
+    "description": "Scoped tenants, membership roles, invitations and switching.",
+    "headings": [
+      "Accounts and sign-in",
+      "Create and switch",
+      "Roles",
+      "Vendor workspaces",
+      "Default workspace"
+    ],
+    "text": "A workspace is the tenant boundary. A user can belong to many; each session has one active workspace. Accounts and sign-in /register/ creates the user, a personal workspace and an owner membership, then signs the user in. /login/ selects the default active workspace. Five failed password attempts lock the account for 15 minutes; failed attempts and successes are written to LoginEvent . Two-factor challenges are single-use, expire quickly, allow five invalid codes and are rate-limited. Email verification links are signed and expire after 48 hours. Signed-in users can resend from Settings . Password reset links use Django's signed token generator; completing a reset writes a security audit entry and a LoginEvent . Google and GitHub sign-in are optional; see Configuration → Social sign-in . Production login never pre-fills credentials. Demo builds ( ZEPHAI_ENV=demo ) show the documented demo accounts. Create and switch Registered users get a personal workspace. Dashboard → Workspaces → New workspace creates a team. The sidebar switcher and account menu post to /dashboard/workspace/<uuid>/switch/ , which validates membership before writing the session. Roles Role Can do Owner Everything, including workspace deletion and billing identity. Admin Invite/remove members, keys, subscriptions, settings except owner transfer. Developer Keys, subscriptions, playground, logs, alerts. Analyst Usage, logs, exports, alerts read. Viewer Read-only console. Vendor roles Scoped to the vendor workspace: owner, admin, editor, analyst. Vendor workspaces /org/onboarding/ creates a pending Vendor , a vendor workspace and an owner membership. Staff verify the vendor before listings can go live. The vendor workspace is linked one-to-one to the vendor organisation. Default workspace Sign-in and registration choose the membership marked default (or the earliest active membership). The console always renders that workspace until the user switches.",
+    "url": "workspaces.html"
+  },
+  {
+    "title": "Gateway",
+    "group": "Platform",
+    "description": "OpenAI-compatible API, metering, routing, failover, sandbox provider and webhooks.",
+    "headings": [
+      "Endpoints",
+      "Authentication",
+      "Limits and metering",
+      "Sandbox provider",
+      "Webhooks"
+    ],
+    "text": "The gateway is OpenAI-compatible, workspace-scoped and metered to the credit balance. Endpoints GET /v1/models List live models the key may call. GET /v1/models/<id> One listing with pricing and context. POST /v1/chat/completions Chat, tools and streaming. POST /v1/embeddings Embeddings for retrieval listings. Authentication curl https://api.example.com/v1/chat/completions \\ -H \"Authorization: Bearer zp_live_...\" \\ -H \"Content-Type: application/json\" \\ -d '{\"model\":\"zeph-nexus-4\",\"messages\":[{\"role\":\"user\",\"content\":\"Ship it\"}]}' Limits and metering Key scopes, allowed models, IP allowlists, rate limit and spend cap are enforced before upstream. Workspace credit balance must be positive; the cost is deducted after a successful response. One RequestLog , one daily UsageDaily update and one CreditTransaction per call. Streaming is SSE and ends with data: [DONE] . Sandbox provider Seeded listings use the sandbox provider so the demo works offline. It is a real local adapter inside the routing path, labelled in responses. Configure a vendor endpoint in /org/models/<uuid>/edit/ to call a real upstream. Webhooks Deliveries are HMAC-SHA256 signed with X-ZephAI-Signature . Register destinations per workspace; failed deliveries retain a record for retry.",
+    "url": "gateway.html"
+  },
+  {
+    "title": "MCP server",
+    "group": "Platform",
+    "description": "Connect Claude, Cursor, VS Code and agents through the Model Context Protocol.",
+    "headings": [
+      "Client configuration",
+      "Lifecycle",
+      "Tools",
+      "Security",
+      "Staff console"
+    ],
+    "text": "ZephAI implements a Model Context Protocol server over Streamable HTTP JSON-RPC 2.0 at /mcp/ . Client configuration { \"mcpServers\": { \"zephai\": { \"type\": \"http\", \"url\": \"https://your-domain.example/mcp/\", \"headers\": { \"Authorization\": \"Bearer zp_live_...\" } } } } Lifecycle initialize → protocol 2025-06-18, server info, capabilities. notifications/initialized . tools/list , resources/list , prompts/list . tools/call or resources/read . Tools Tool Purpose list_models Search live listings by category, vendor or text. get_model Pricing tiers, benchmarks and endpoint health. chat_completion Metered chat through the gateway. Requires workspace credits. usage_summary Requests, tokens, spend, balance and budget. search_docs Documentation search with links. list_vendors Verified vendors and storefronts. get_status Component health and incidents. Security MCP uses the same Bearer keys, spend caps, rate limits and request logging as the REST API. Each tool call is written to MCPToolCall . Use a dedicated key with a low cap for MCP clients; config files store the header in plain text. Staff console Space → MCP shows the endpoint, tool schemas, client snippet and recent calls. It can also inspect external MCP servers and cache their tool manifests; outbound tokens are write-only.",
+    "url": "mcp.html"
+  },
+  {
+    "title": "Content Studio",
+    "group": "Product",
+    "description": "Sections, drafts, publishing, revisions and built-in page copy.",
+    "headings": [
+      "Pages",
+      "Editing",
+      "Copy overrides",
+      "Sections"
+    ],
+    "text": "The Content Studio edits pages as real sections, previews them with the public renderer and publishes revisions. Pages Space → Studio lists built-in and custom pages. Every static public template is registered by manage.py sync_public_pages . The built-in template stays live until you publish sections for that page; then the same public route renders the CMS layout. Custom pages render at /pages/<slug>/ . The section library ships 33 reusable blocks, including pricing plans, pricing comparison, live job openings, community events, status boards and metric grids. manage.py sync_page_copy imports the current public-page text and image sources into Studio → Copy overrides . Dynamic model, blog post, user-profile and vendor store/profile templates remain data-driven through their catalog, content, user and vendor managers. Editing Add, duplicate, delete and reorder sections. Edit copy, URLs, HTML and repeatable item lists in the inspector. Click a section in the preview to select it. Save writes a draft; publish copies the draft to live and records a revision. SEO title, meta description, slug, page title, noindex and custom CSS are part of the page record. Copy overrides Stock templates read {% page_copy \"home\" \"hero_title\" %} . Edit these slots from Studio → Copy overrides to update built-in pages without a deploy. Sections Hero, page hero, rich text, feature grid, three-up, stat band, CTA, FAQ, image + text, code, legal and custom HTML. Add a section type in apps/cms/section_library.py and a matching template in templates/cms/sections/ .",
+    "url": "content-studio.html"
+  },
+  {
+    "title": "Banner studio",
+    "group": "Product",
+    "description": "Templates, slots, targeting, scheduling and live previews.",
+    "headings": [
+      "Tabs",
+      "Slots",
+      "Studio",
+      "Targeting"
+    ],
+    "text": "Banners are campaign surfaces with scheduling, page targeting, priorities and real previews inside the storefront chrome. Tabs Live, Templates, Scheduled, Paused, Ended and All. Templates are starting points; they never lock a layout. Slots Announcement bar, below header, hero accent, floating card, modal and footer strip. The public renderer resolves the highest-priority active banner per slot for the current path. Studio Template rail with lazy live previews. Content, placement, appearance, targeting and schedule. Save draft or save and publish. Duplicate creates a paused copy. Preview refreshes as you type against the real renderer. Targeting An empty path list or / means all public pages. Specific prefixes match nested paths. Starts/ends are timezone-aware; paused banners keep their published history.",
+    "url": "banner-studio.html"
+  },
+  {
+    "title": "Email studio",
+    "group": "Product",
+    "description": "Inline HTML email sections, test sends and campaign readiness.",
+    "headings": [
+      "Sections",
+      "Preview and test",
+      "Publishing"
+    ],
+    "text": "The Email studio designs transactional and lifecycle email with the same section model, but renders table-based inline HTML for clients. Sections Hero, text, button, image, two-column, feature list, quote, stat band, divider and footer. Add sections in the rail, edit copy in the inspector and reorder in the left stack. Preview and test The preview is the real renderer. “Send test” emails the rendered draft to an address you choose and records the send count. Test sending requires SMTP or console email configuration. Publishing Save writes a draft; publish promotes it. Subjects and preheaders resolve brand tokens such as {brand} . Campaigns and segments live in the marketing app.",
+    "url": "email-studio.html"
+  },
+  {
+    "title": "Vendor console",
+    "group": "Product",
+    "description": "Onboarding, listings, review, analytics, payouts and reviews.",
+    "headings": [
+      "Onboarding",
+      "Listings",
+      "Analytics",
+      "Payouts",
+      "Reviews"
+    ],
+    "text": "Vendors sell listings through the same gateway as staff models and are paid from metered revenue. Onboarding /org/onboarding/ creates a pending vendor and vendor workspace. Staff verify from Space → Vendors . The vendor can draft listings immediately; a listing needs staff approval before it is live. Listings Each listing stores endpoint(s), pricing tiers, context, capabilities, tags, compliance and a one-line summary. Endpoint credentials are write-only. Two endpoints can be weighted for routing. Analytics Requests, revenue, latency and errors by day and listing. Data comes from the same metering tables as the subscriber console. Payouts Revenue share defaults to 80/20 with net-15 settlement. A verified payout account is required before a payout request. Payout history and account status are visible to staff and the vendor. Reviews Only verified usage can review a listing. Reviews are moderated before publishing; vendor replies are public and timestamped.",
+    "url": "vendors.html"
+  },
+  {
+    "title": "Licensing",
+    "group": "Operate",
+    "description": "LicenseHub activation, validation, editions and the Codester difference.",
+    "headings": [
+      "Activate",
+      "Verify and heartbeat",
+      "Deactivate",
+      "Editions"
+    ],
+    "text": "The Dakid Arts edition uses LicenseHub to activate this installation. The Codester edition removes the licensing app and runtime lock. Activate Open Space → License , paste the key from your Dakid Arts purchase and activate. The client posts the installation id, domain, environment and version to /api/licensing/v1/activate/ , verifies the Ed25519 certificate and stores the entitlement. Verify and heartbeat “Verify now” calls /verify/ . The client checks the certificate signature against the returned public key and records every result in the validation log. Writes are locked while enforcement is on and no verified license exists. Deactivate Deactivation frees the installation slot in LicenseHub. Reads and sign-in stay available so the owner can reactivate. Editions Dakid Arts — licensing app, license page, activation prompt, enforcement configurable. Codester — licensing app, middleware, routes and templates removed; no activation fields, no runtime lock. Demo — Codester code with ZEPHAI_ENV=demo and read-only middleware.",
+    "url": "licensing.html"
+  },
+  {
+    "title": "Deployment",
+    "group": "Operate",
+    "description": "Gunicorn, Nginx, systemd, PostgreSQL, health checks and backups.",
+    "headings": [
+      "Systemd",
+      "Nginx",
+      "Release checklist",
+      "Backups"
+    ],
+    "text": "The deploy kit is generic. Replace hostnames, paths and service names for the buyer's server. Systemd [Unit] Description=ZephAI After=network.target [Service] User=zephai WorkingDirectory=/srv/zephai EnvironmentFile=/srv/zephai/.env ExecStart=/srv/zephai/.venv/bin/gunicorn config.wsgi:application \\ --workers 3 --bind 127.0.0.1:8010 Restart=always [Install] WantedBy=multi-user.target Nginx Proxy to Gunicorn, serve /static/ and public /media/ , disable buffering for SSE, set client body limits for uploads and redirect HTTP to HTTPS. See deploy/nginx.conf . Release checklist git pull and install requirements. migrate , collectstatic , check --deploy . Restart the service (not HUP) so .env is reloaded. Probe /health/ready/ and the public home. Run the smoke tests and verify a chat call with a low-cap key. Backups Back up PostgreSQL and media/ together. Store them encrypted off the application host. Test a restore before launch.",
+    "url": "deployment.html"
+  },
+  {
+    "title": "Internationalisation",
+    "group": "Operate",
+    "description": "Languages, RTL, catalogs, language switcher and content translation.",
+    "headings": [
+      "Chrome translations",
+      "RTL",
+      "Content",
+      "Audit"
+    ],
+    "text": "ZephAI ships English, French, Spanish, Portuguese, German and Arabic. Arabic renders right-to-left. Chrome translations Shared UI uses {% translate %} and {% blocktranslate %} . Catalogs live in locale/<code>/LC_MESSAGES/django.po and compile to .mo . The switcher posts to Django's set_language and persists in site_language . RTL The base templates set dir=\"rtl\" when the active language is Arabic. Layout uses logical properties where feasible; test the console at 390 and 1440 px. Content Models, docs, pages and emails are authored content and remain in the language the author used. Add translation fields or localized page variants if you need translated content; never string-replace the response. The MCP and API docs describe the same rule. Audit python manage.py makemessages -l fr -l es -l pt -l de -l ar python manage.py compilemessages python scripts/audit_i18n.py",
+    "url": "i18n.html"
+  },
+  {
+    "title": "Testing & QA",
+    "group": "Operate",
+    "description": "Required checks, smoke routes, API and MCP contract tests.",
+    "headings": [
+      "Required",
+      "What is covered",
+      "Manual QA"
+    ],
+    "text": "Every slice must pass the same checks. Tests use Django's test client and a temporary database. Required python manage.py check python manage.py makemigrations --check --dry-run python manage.py test python scripts/audit_ui.py python scripts/audit_i18n.py node --check static/js/zephai.js node --check static/js/zephai-app.js node --check static/js/studio.js node --check static/js/banner-editor.js node --check static/js/email-editor.js What is covered Public routes for anonymous visitors, including CMS pages, docs and status. Auth flows: register, login, password reset, 2FA challenge, logout. Workspace scoping: switching, team roles, isolation between tenants. Console routes for member, vendor and staff, including 403 boundaries. API: auth failures, models, chat, streaming, embeddings, spend cap. MCP: initialize, tools/list, every tool, auth failure, metering audit. Studios: save draft, publish, preview, revision restore, banner scheduling. Billing: invoice creation, top-up path, payout validation. Manual QA Open the console at 1440, 1024 and 390 px in both themes. Check keyboard focus, modal escape, empty states, table pagination, chart overflow and RTL Arabic.",
+    "url": "testing.html"
+  },
+  {
+    "title": "Distribution",
+    "group": "Operate",
+    "description": "Build Dakid Arts, Codester and demo archives safely.",
+    "headings": [
+      "Build",
+      "What changes per edition",
+      "Customer manual",
+      "Release checklist"
+    ],
+    "text": "Distribution builds are reproducible, scripted and scanned for secrets and personal paths. Build python scripts/build_distribution.py --edition all --version 1.0.0 Outputs: dist/zephai-dakidarts-1.0.0.zip dist/zephai-codester-1.0.0.zip dist/zephai-demo-1.0.0.zip What changes per edition Edition marker in config/edition.py . Codester/demo remove apps/licensing , license templates, urls, middleware, context processor and enforcement settings. Demo sets ZEPHAI_ENV=demo and includes the read-only banner. The build fails on personal server paths, private keys or license terms in a Codester archive. Customer manual python scripts/build_documentation.py regenerates this site. Set ZEPHAI_EDITION=codester before building a Codester manual; the licensing page is pruned. Release checklist Bump ZEPHAI_VERSION . Run the full test suite and audits. Build docs and all archives. Unzip each archive in a clean directory, create a venv, migrate and boot. Verify no secrets, db.sqlite3 , .venv , logs or media are present. Tag the commit and push.",
+    "url": "distribution.html"
+  },
+  {
+    "title": "Screenshots",
+    "group": "Product",
+    "description": "Desktop screenshots of the public site, consoles and studios.",
+    "headings": [],
+    "text": "dashboard models billing studio notifications screenshots product tour",
+    "url": "screenshots.html"
+  }
+]
