@@ -16,8 +16,10 @@ These HTML files are generated from the main ZephAI repository by `scripts/build
 ## Publish
 
 ```bash
-git remote add origin <github-repository-url>
+git remote add origin git@github.com:dakidarts/zephai-docs.git
 git push -u origin main
 ```
 
 Connect that repository in Cloudflare Pages. Build command: none. Output directory: repository root. `_headers`, `404.html`, `robots.txt` and `sitemap.xml` are included. Add the `zephai.dakidarts.com` custom domain in Pages.
+
+The landing page, features page, manual pages, screenshot gallery and search index are all generated together. Do not hand-edit the generated HTML.

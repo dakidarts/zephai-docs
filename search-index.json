@@ -231,6 +231,25 @@
     "url": "distribution.html"
   },
   {
+    "title": "Features",
+    "group": "Product",
+    "description": "Every surface in ZephAI: gateway, marketplace, billing, studios, MCP, operations, security and localisation.",
+    "headings": [
+      "Gateway",
+      "Marketplace",
+      "Billing",
+      "Studios",
+      "MCP",
+      "Operations",
+      "Security",
+      "Localisation",
+      "Editions",
+      "Architecture"
+    ],
+    "text": "features gateway marketplace billing studios mcp operations security localisation editions architecture stripe paypal flutterwave payouts",
+    "url": "features.html"
+  },
+  {
     "title": "Screenshots",
     "group": "Product",
     "description": "Desktop screenshots of the public site, consoles and studios.",
