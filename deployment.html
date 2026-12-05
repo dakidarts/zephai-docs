@@ -63,7 +63,16 @@
         <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><a href="deployment.html">Operate</a></div>
         <h1>Deployment</h1>
         
-    <p class="lede">The deploy kit is generic. Replace hostnames, paths and service names for the buyer's server.</p>
+    <p class="lede">The generic deploy kit works for a buyer's server. The public demo has a one-command overlay that renders its own service, Nginx and read-only environment.</p>
+    <h2 id="public-demo">Public demo<a class="anchor" href="#public-demo" aria-label="Link to Public demo">#</a></h2>
+    <p><code>deploy/demo/prepare.sh</code> resolves the checkout path from its own location, defaults to Gunicorn on <code>127.0.0.1:8070</code> and renders ignored files for a systemd unit, Nginx bootstrap/TLS configs and a read-only demo <code>.env</code>. Set <code>DOCS_SITE_URL</code> to the documentation host so the demo notice and footer link to the public manual.</p>
+    <pre><code>./deploy/demo/prepare.sh
+cp deploy/demo/generated/demo.env .env
+.venv/bin/python manage.py migrate --noinput
+.venv/bin/python manage.py seed_zephai
+.venv/bin/python manage.py collectstatic --noinput
+./deploy/demo/release.sh</code></pre>
+    <p>The demo is read-only: notification writes, preference saves and studio edits are hidden while the bell, filters and detail modal remain usable. The update wrapper sets <code>SERVICE_NAME=zephai-demo</code>, <code>HEALTH_PORT=8070</code> and <code>SEED_DEMO=1</code> before calling the generic release script.</p>
     <h2 id="systemd">Systemd<a class="anchor" href="#systemd" aria-label="Link to Systemd">#</a></h2>
     <pre><code>[Unit]
 Description=ZephAI
@@ -90,7 +99,7 @@ WantedBy=multi-user.target</code></pre>
       </article>
       <aside class="toc" aria-label="On this page">
   <p class="toc-label">On this page</p>
-  <ul><li class="toc-h2"><a href="#systemd">Systemd</a></li><li class="toc-h2"><a href="#nginx">Nginx</a></li><li class="toc-h2"><a href="#release-checklist">Release checklist</a></li><li class="toc-h2"><a href="#backups">Backups</a></li></ul>
+  <ul><li class="toc-h2"><a href="#public-demo">Public demo</a></li><li class="toc-h2"><a href="#systemd">Systemd</a></li><li class="toc-h2"><a href="#nginx">Nginx</a></li><li class="toc-h2"><a href="#release-checklist">Release checklist</a></li><li class="toc-h2"><a href="#backups">Backups</a></li></ul>
   <div class="toc-card"><span>Need a hand?</span><a href="https://demo-zephai.dakidarts.com/contact/" target="_blank" rel="noopener">Contact support <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-7 7M11 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"></path></svg></a></div>
 </aside>
     </div>
