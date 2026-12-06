@@ -23,7 +23,7 @@
   <img alt="Django 5.2" src="https://img.shields.io/badge/Django-5.2-0C4B33?style=flat-square&logo=django&logoColor=white">
   <img alt="Python 3.11 to 3.14" src="https://img.shields.io/badge/Python-3.11%20%E2%80%93%203.14-3776AB?style=flat-square&logo=python&logoColor=white">
   <img alt="PostgreSQL 14+" src="https://img.shields.io/badge/PostgreSQL-14%2B-4169E1?style=flat-square&logo=postgresql&logoColor=white">
-  <img alt="272 tests passing" src="https://img.shields.io/badge/Tests-272%20passing-51bf85?style=flat-square">
+  <img alt="273 tests passing" src="https://img.shields.io/badge/Tests-273%20passing-51bf85?style=flat-square">
   <img alt="Six locales including RTL" src="https://img.shields.io/badge/Locales-6%20%C2%B7%20RTL-51bf85?style=flat-square">
   <img alt="MCP ready" src="https://img.shields.io/badge/MCP-ready-0f1b15?style=flat-square">
   <img alt="Commercial license" src="https://img.shields.io/badge/License-Commercial-0f1b15?style=flat-square">
