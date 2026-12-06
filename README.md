@@ -15,7 +15,8 @@
 <p align="center">
   <a href="https://demo-zephai.dakidarts.com"><img alt="Live demo" src="https://img.shields.io/badge/Live_demo-demo--zephai.dakidarts.com-51bf85?style=flat-square"></a>
   <a href="https://zephai.dakidarts.com"><img alt="Documentation" src="https://img.shields.io/badge/Docs-zephai.dakidarts.com-0f1b15?style=flat-square"></a>
-  <a href="https://www.codester.com/dakidarts"><img alt="Buy the template" src="https://img.shields.io/badge/Codester-Buy_template-51bf85?style=flat-square"></a>
+  <a href="https://www.codester.com/items/78329/zephai-hybrid-ai-marketplace-django-template"><img alt="Buy on Codester" src="https://img.shields.io/badge/Codester-Buy_template-51bf85?style=flat-square"></a>
+  <a href="https://dakidarts.com/shop/zephai"><img alt="Buy on Dakidarts" src="https://img.shields.io/badge/Dakidarts-Buy_template-0f1b15?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -31,7 +32,8 @@
 <p align="center">
   <a href="https://demo-zephai.dakidarts.com"><strong>Open the live demo</strong></a> ·
   <a href="https://zephai.dakidarts.com/overview.html"><strong>Read the manual</strong></a> ·
-  <a href="https://www.codester.com/dakidarts"><strong>Buy the template</strong></a>
+  <a href="https://www.codester.com/items/78329/zephai-hybrid-ai-marketplace-django-template"><strong>Buy on Codester</strong></a> ·
+  <a href="https://dakidarts.com/shop/zephai"><strong>Dakidarts shop</strong></a>
 </p>
 
 ---
@@ -39,6 +41,15 @@
 ZephAI combines staff-listed and vendor-supplied AI models behind one metered, OpenAI-compatible gateway — with subscriptions, billing, vendor payouts, four studios, MCP and six locales in one codebase.
 
 It is not a dashboard mockup. ZephAI ships the account, permission, settlement, audit and operations plumbing that usually turns a template into a quarter-long project.
+
+## Buy ZephAI
+
+| Store | Listing | Best for |
+| --- | --- | --- |
+| **Codester** | [ZephAI — Hybrid AI Marketplace Django Template](https://www.codester.com/items/78329/zephai-hybrid-ai-marketplace-django-template) | Marketplace checkout and buyer protection |
+| **Dakidarts** | [ZephAI on Dakidarts](https://dakidarts.com/shop/zephai) | Direct purchase from the author |
+
+Both listings ship the full Django source. The Dakid Arts edition adds LicenseHub activation; the Codester edition has no runtime license lock. The [live demo](https://demo-zephai.dakidarts.com) is read-only and needs no setup.
 
 ## What ships
 
@@ -64,8 +75,8 @@ The full manual lives at **[https://zephai.dakidarts.com](https://zephai.dakidar
 
 | Edition | Runtime licensing | Best for |
 | --- | --- | --- |
-| **Dakid Arts** | LicenseHub activation and validation | Commercial operators who need license enforcement |
-| **Codester** | No licensing app or runtime lock | Buyers who want the full source without licensing |
+| **[Dakid Arts](https://dakidarts.com/shop/zephai)** | LicenseHub activation and validation | Commercial operators who need license enforcement |
+| **[Codester](https://www.codester.com/items/78329/zephai-hybrid-ai-marketplace-django-template)** | No licensing app or runtime lock | Buyers who want the full source without licensing |
 | **Demo** | Read-only public preview | Sales demos, review links and staging |
 
 The build script produces all three archives from one source tree. The Codester edition is the full product without `apps/licensing`, the license page or runtime enforcement.

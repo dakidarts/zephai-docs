@@ -232,6 +232,8 @@ tr:last-child td{border-bottom:0}
 .edition-card p{font-size:13px;line-height:1.55;color:var(--muted);margin:0;flex:1}
 .edition-card a{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:650}
 .edition-card svg{width:13px;height:13px}
+.edition-buy{margin:18px 0 0;font-size:13px;color:var(--muted)}
+.edition-buy a{color:var(--brand-strong);font-weight:650}
 .footer-brand .brand-logo{height:32px}
 .footer-bottom a{color:var(--text-2)}
 .icon-btn svg,.btn svg,.side-search svg,.side-card svg,.footer-col a svg,.edition-card a svg,.toc-card svg{display:block;flex:none}
